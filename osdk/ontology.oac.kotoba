@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-voice
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.koevoiceactor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-voice")
+  (:iri-base "https://itonami.cloud/ns/koe-voice-actor#")
+
+  (class :koe-voice-actor/KoePersona
+    (:extends [:kotoba/Resource])
+    (:implements [:koe-voice-actor/DomainGovernedArtifact])
+    (:primary-key :koe-voice-actor/personaId)
+    (:required [:koe-voice-actor/personaId :koe-voice-actor/personaName :koe-voice-actor/breathingCadence :koe-voice-actor/rodYomiAvoidance])
+    (:invariant "The sealed intelligence context must never be directly mutated; all influence flows through the governor's sealed contract.")
+    (:meaning "Containment boundary that isolates the LLM generation context from external mutation, ensuring only the governor can influence outputs."))
+
+  (class :koe-voice-actor/VoiceLine
+    (:extends [:kotoba/Resource])
+    (:implements [:koe-voice-actor/DomainGovernedArtifact])
+    (:primary-key :koe-voice-actor/lineId)
+    (:required [:koe-voice-actor/lineId :koe-voice-actor/scriptText :koe-voice-actor/audioUri :koe-voice-actor/durationSeconds :koe-voice-actor/generationJobId :koe-voice-actor/generatedAt :koe-voice-actor/personaId :koe-voice-actor/jobId :koe-voice-actor/entryId :koe-voice-actor/publishedId])
+    (:invariant "The governor operates independently of the intelligence layer and must reject any action that violates the sealed contract or budget.")
+    (:meaning "The AssetGovernor component that mediates between sealed intelligence and the append-only ledger, enforcing containment and budget constrain"))
+
+  (class :koe-voice-actor/JudgeVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:koe-voice-actor/DomainGovernedArtifact])
+    (:primary-key :koe-voice-actor/verdictId)
+    (:required [:koe-voice-actor/verdictId :koe-voice-actor/lineId :koe-voice-actor/naturalnessScore :koe-voice-actor/personaFidelityScore :koe-voice-actor/passed :koe-voice-actor/judgedAt])
+    (:invariant "Ledger entries are append-only and sealed; no entry may be modified or deleted after recording.")
+    (:meaning "Immutable, hash-chained event log that records every governance decision, generation, and judgment for full auditability."))
+
+  (class :koe-voice-actor/LedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:koe-voice-actor/DomainGovernedArtifact])
+    (:primary-key :koe-voice-actor/entryId)
+    (:required [:koe-voice-actor/entryId :koe-voice-actor/eventType :koe-voice-actor/payloadHash :koe-voice-actor/sealed :koe-voice-actor/recordedAt])
+    (:invariant "All long-running work must be managed through the durable outer loop with explicit lease, tick, and budget accounting.")
+    (:meaning "The lease/tick/budget loop that drives long-running murakumo generation jobs, replacing StateGraph for minutes-scale async work."))
+
+  (class :koe-voice-actor/MurakumoJob
+    (:extends [:kotoba/Resource])
+    (:implements [:koe-voice-actor/DomainGovernedArtifact])
+    (:primary-key :koe-voice-actor/jobId)
+    (:required [:koe-voice-actor/jobId :koe-voice-actor/status :koe-voice-actor/budgetTokens :koe-voice-actor/retryCount :koe-voice-actor/submittedAt])
+    (:invariant "Each judge verdict must be produced by an independent judge instance; no single judge may both generate and evaluate the same artifact.")
+    (:meaning "The multi-judge evaluation mechanism where independent judge instances score voice lines against persona and naturalness criteria."))
+
+  (class :koe-voice-actor/PublishedVoice
+    (:extends [:kotoba/Resource])
+    (:implements [:koe-voice-actor/DomainGovernedArtifact])
+    (:primary-key :koe-voice-actor/publishedId)
+    (:required [:koe-voice-actor/publishedId :koe-voice-actor/lineId :koe-voice-actor/assetGraphUri :koe-voice-actor/publishedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A voice-line artifact that has passed governance and been published to the network-isekai asset graph."))
+
+  (relation :koe-voice-actor/personaGovernsVoiceLine
+    (:from :koe-voice-actor/KoePersona)
+    (:to :koe-voice-actor/VoiceLine)
+    (:foreign-key :koe-voice-actor/personaId))
+
+  (relation :koe-voice-actor/voiceLineJudgedBy
+    (:from :koe-voice-actor/VoiceLine)
+    (:to :koe-voice-actor/JudgeVerdict)
+    (:foreign-key :koe-voice-actor/lineId))
+
+  (relation :koe-voice-actor/murakumoJobProduces
+    (:from :koe-voice-actor/MurakumoJob)
+    (:to :koe-voice-actor/VoiceLine)
+    (:foreign-key :koe-voice-actor/jobId))
+
+  (relation :koe-voice-actor/ledgerRecordsEvent
+    (:from :koe-voice-actor/LedgerEntry)
+    (:to :koe-voice-actor/VoiceLine)
+    (:foreign-key :koe-voice-actor/entryId))
+
+  (relation :koe-voice-actor/publishedVoiceDerivesFrom
+    (:from :koe-voice-actor/PublishedVoice)
+    (:to :koe-voice-actor/VoiceLine)
+    (:foreign-key :koe-voice-actor/publishedId))
+
+  (action :koe-voice-actor/register-koe-persona
+    (:target :koe-voice-actor/KoePersona)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates a Koe persona definition from resources/persona.edn, enforcing breathing-cadence and rod-yomi-avoidance constraints."))
+
+  (action :koe-voice-actor/submit-murakumo-job
+    (:target :koe-voice-actor/MurakumoJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits an async TTS generation job to the murakumo fleet with token budget and retry policy, tracked via the durable outer loop."))
+
+  (action :koe-voice-actor/judge-voice-line
+    (:target :koe-voice-actor/JudgeVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the co-scientist tournament judge against a generated voice line, scoring naturalness and persona fidelity."))
+
+  (action :koe-voice-actor/append-ledger-entry
+    (:target :koe-voice-actor/LedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a sealed, hash-verified governance event to the append-only ledger for auditability."))
+
+  (action :koe-voice-actor/publish-voice-artifact
+    (:target :koe-voice-actor/PublishedVoice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a governance-approved voice line to the network-isekai asset graph as a sibling actor artifact."))
+
+)

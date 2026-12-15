@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-voice-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiVoice",
+  "ontologySha256": "15e938fa7b083e5a8f0432b8e161a3188184b1c23e8324ff46ce177205cb0a94",
+  "ontologyMetadataSha256": "fa56dc5d1b0f492918ae9799a4580f4a025f97028ce0aca3c31cca23eaeb794c",
+  "sdkTreeSha256": "5a4f48c5e4da938068759f49447246396f24577bf80d1256dea5e50f3be123d5",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5c45c4c473eb61e498cf603a77d0895cef95cdeb2f55bd7c8c67f11b5045feb7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "51dd4db1df05f45a94b3a1632b77c717a48902c1e29ef13832d778aa0af41ade"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "cd0f22f2b7a3e800d2d54d11191dde4a507c29bcb8097d8b97bc5a776e0e4e4b"
+    },
+    {
+      "path": "sdk/ontology/actions/appendLedgerEntry.ts",
+      "sha256": "02b889a7fd9fe7401ef750201fe7bbd1a8498d38a8645925b81f3067eaaeb0ce"
+    },
+    {
+      "path": "sdk/ontology/actions/judgeVoiceLine.ts",
+      "sha256": "bb34b79f43ccccfe7373c423ae40cf9f7621a61c8c3e3b2327762cc0c33f7270"
+    },
+    {
+      "path": "sdk/ontology/actions/publishVoiceArtifact.ts",
+      "sha256": "9b42e4caaf021e1268e148156eae97cc2c39a4b6d5664764d687a39b28017be1"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKoePersona.ts",
+      "sha256": "d7357d4e6604375c474394390e3dd740035a163ef9a64c2ea1f5fe0789cfed03"
+    },
+    {
+      "path": "sdk/ontology/actions/submitMurakumoJob.ts",
+      "sha256": "7083c243439a8ec3df16e42f123cb83d1b420cfa0bef9b0b4faa8d56f5119a89"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ecac1270c4eb9091f34f97db88ad290abc0a7e0ad812dd7cd923e1469a9077f6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a1be4016cebd8f95085c14ecbe001937025b4ec3cbf10b07db3ff7dff6b2ce70"
+    },
+    {
+      "path": "sdk/ontology/objects/JudgeVerdict.ts",
+      "sha256": "10e31b058d40db90cebb0548bad617ee72104827a1480099c7ef68341905a520"
+    },
+    {
+      "path": "sdk/ontology/objects/KoePersona.ts",
+      "sha256": "c26e30fce850ee6b589aae40065001865d9ef99a7448b100877ffdde8d937c7b"
+    },
+    {
+      "path": "sdk/ontology/objects/LedgerEntry.ts",
+      "sha256": "cb7b36ad123a8407a10faa0f2d34fb79d89ec5a09dbed37a58051928ea1b7910"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoJob.ts",
+      "sha256": "d8e43be9cf2769896ed99e87f377bd6c2b9495dc2916f4421f848b7e7a9ee2f3"
+    },
+    {
+      "path": "sdk/ontology/objects/PublishedVoice.ts",
+      "sha256": "4553975176100e0b1f20e20eeabf03d0bf3eea2e577ffe4481e6fe395ccad6ad"
+    },
+    {
+      "path": "sdk/ontology/objects/VoiceLine.ts",
+      "sha256": "fc4ff1d896466b59112e190f8099e46b3d74aaf78db9e3446a7c04678bffba37"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
