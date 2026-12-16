@@ -17,28 +17,31 @@ import type {
 
 export namespace PublishedVoice {
   export type PropertyKeys =
-    | 'assetGraphUri'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lineId'
+    | 'ontologyVerificationState'
+    | 'publicationUri'
+    | 'publicationVersion'
     | 'publishedAt'
-    | 'publishedId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceVoiceLines: VoiceLine.ObjectSet;
+    readonly sourceVoiceLine: $SingleLinkAccessor<VoiceLine>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetGraphUri'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetGraphUri: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +57,12 @@ export namespace PublishedVoice {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -66,9 +75,21 @@ export namespace PublishedVoice {
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lineId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationUri'
+     */
+    readonly publicationUri: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationVersion'
+     */
+    readonly publicationVersion: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +99,9 @@ export namespace PublishedVoice {
     /**
      *   property status: active
      *
-     *   display name: 'PublishedId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publishedId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,17 +135,17 @@ export interface PublishedVoice extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PublishedVoice';
-  primaryKeyApiName: 'publishedId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PublishedVoice.ObjectSet;
     props: PublishedVoice.Props;
     linksType: PublishedVoice.Links;
     strictProps: PublishedVoice.StrictProps;
-    requiredProps: 'publishedId';
+    requiredProps: 'entityId';
     apiName: 'PublishedVoice';
-    description: 'A voice-line artifact that has passed governance and been published to the network-isekai asset graph.';
-    displayName: 'Published Voice';
+    description: 'A voice-line artifact that has passed all governance gates and is available for downstream consumption.';
+    displayName: 'Published Voice Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -132,24 +153,24 @@ export interface PublishedVoice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceVoiceLines: $ObjectMetadata.Link<VoiceLine, true>;
+      sourceVoiceLine: $ObjectMetadata.Link<VoiceLine, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'publishedId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetGraphUri'
+       *   display name: 'CanonicalTargetId'
        */
-      assetGraphUri: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,6 +186,12 @@ export interface PublishedVoice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -177,9 +204,21 @@ export interface PublishedVoice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'OntologyVerificationState'
        */
-      lineId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationUri'
+       */
+      publicationUri: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationVersion'
+       */
+      publicationVersion: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +228,9 @@ export interface PublishedVoice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublishedId'
+       *   display name: 'RepositoryAnchorId'
        */
-      publishedId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +246,7 @@ export interface PublishedVoice extends $ObjectTypeDefinition {
     };
     rid: 'ri.PublishedVoice';
     status: 'ACTIVE';
-    titleProperty: 'publishedId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +256,7 @@ export const PublishedVoice = {
   type: 'object',
   apiName: 'PublishedVoice',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'publishedId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PublishedVoice',

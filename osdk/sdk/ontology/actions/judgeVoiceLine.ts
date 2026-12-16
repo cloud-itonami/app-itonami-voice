@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace judgeVoiceLine {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    breathingScore: {
+      displayName: 'BreathingScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +34,18 @@ export namespace judgeVoiceLine {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    evaluatedAt: {
+      displayName: 'EvaluatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,35 +59,23 @@ export namespace judgeVoiceLine {
       nullable: false;
       type: 'string';
     };
-    judgedAt: {
-      displayName: 'JudgedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    lineId: {
-      displayName: 'LineId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    naturalnessScore: {
-      displayName: 'NaturalnessScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    passed: {
-      displayName: 'Passed';
+    isFinal: {
+      displayName: 'IsFinal';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    personaFidelityScore: {
-      displayName: 'PersonaFidelityScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,47 +89,59 @@ export namespace judgeVoiceLine {
       nullable: false;
       type: 'string';
     };
-    verdictId: {
-      displayName: 'VerdictId';
+    verdictDecision: {
+      displayName: 'VerdictDecision';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    verdictScore: {
+      displayName: 'VerdictScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
   };
 
   /**
-   * Runs the co-scientist tournament judge against a generated voice line, scoring naturalness and persona fidelity.
+   * Issues a judge verdict for a voice-line artifact through the co-scientist tournament evaluation process.
    */
   export interface Params {
+    readonly breathingScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly judgedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isFinal?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lineId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly naturalnessScore: ActionParam.PrimitiveType<'double'>;
-
-    readonly passed?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly personaFidelityScore: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verdictId: ActionParam.PrimitiveType<'string'>;
+    readonly verdictDecision: ActionParam.PrimitiveType<'string'>;
+
+    readonly verdictScore: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the co-scientist tournament judge against a generated voice line, scoring naturalness and persona fidelity.
+     * Issues a judge verdict for a voice-line artifact through the co-scientist tournament evaluation process.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: judgeVoiceLine.Params,
@@ -132,29 +156,32 @@ export namespace judgeVoiceLine {
 }
 
 /**
- * Runs the co-scientist tournament judge against a generated voice line, scoring naturalness and persona fidelity.
+ * Issues a judge verdict for a voice-line artifact through the co-scientist tournament evaluation process.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} breathingScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [judgedAt]
- * @param {ActionParam.PrimitiveType<"string">} lineId
- * @param {ActionParam.PrimitiveType<"double">} naturalnessScore
- * @param {ActionParam.PrimitiveType<"boolean">} [passed]
- * @param {ActionParam.PrimitiveType<"double">} personaFidelityScore
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFinal]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdictId
+ * @param {ActionParam.PrimitiveType<"string">} verdictDecision
+ * @param {ActionParam.PrimitiveType<"double">} verdictScore
  */
 export interface judgeVoiceLine extends ActionDefinition<judgeVoiceLine.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'judgeVoiceLine';
-    description: 'Runs the co-scientist tournament judge against a generated voice line, scoring naturalness and persona fidelity.';
+    description: 'Issues a judge verdict for a voice-line artifact through the co-scientist tournament evaluation process.';
     displayName: 'Judge Voice Line';
     modifiedEntities: {
       JudgeVerdict: {

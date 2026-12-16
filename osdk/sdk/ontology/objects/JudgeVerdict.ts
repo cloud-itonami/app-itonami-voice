@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VoiceLine } from './VoiceLine.js';
+import type { LedgerEntry } from './LedgerEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,40 @@ import type {
 
 export namespace JudgeVerdict {
   export type PropertyKeys =
+    | 'breathingScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'evaluatedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'judgedAt'
-    | 'lineId'
-    | 'naturalnessScore'
-    | 'passed'
-    | 'personaFidelityScore'
+    | 'isFinal'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verdictId';
+    | 'verdictDecision'
+    | 'verdictScore';
 
   export interface Links {
-    readonly judgedVoiceLine: $SingleLinkAccessor<VoiceLine>;
+    readonly evaluatedLine: $SingleLinkAccessor<VoiceLine>;
+    readonly ledgerEntries: LedgerEntry.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BreathingScore'
+     */
+    readonly breathingScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +67,18 @@ export namespace JudgeVerdict {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EvaluatedAt'
+     */
+    readonly evaluatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -62,33 +91,21 @@ export namespace JudgeVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'JudgedAt'
+     *   display name: 'IsFinal'
      */
-    readonly judgedAt: $PropType['timestamp'] | undefined;
+    readonly isFinal: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lineId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NaturalnessScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly naturalnessScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Passed'
-     */
-    readonly passed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PersonaFidelityScore'
-     */
-    readonly personaFidelityScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +121,15 @@ export namespace JudgeVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'VerdictId'
+     *   display name: 'VerdictDecision'
      */
-    readonly verdictId: $PropType['string'];
+    readonly verdictDecision: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerdictScore'
+     */
+    readonly verdictScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +151,16 @@ export interface JudgeVerdict extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'JudgeVerdict';
-  primaryKeyApiName: 'verdictId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: JudgeVerdict.ObjectSet;
     props: JudgeVerdict.Props;
     linksType: JudgeVerdict.Links;
     strictProps: JudgeVerdict.StrictProps;
-    requiredProps: 'verdictId';
+    requiredProps: 'entityId';
     apiName: 'JudgeVerdict';
-    description: 'A scoring verdict from the co-scientist tournament judge, evaluating a voice line against persona fidelity and naturalness criteria.';
+    description: 'Evaluation verdict produced by the co-scientist tournament judge for a voice-line artifact.';
     displayName: 'Judge Verdict';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,31 @@ export interface JudgeVerdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      judgedVoiceLine: $ObjectMetadata.Link<VoiceLine, false>;
+      evaluatedLine: $ObjectMetadata.Link<VoiceLine, false>;
+      ledgerEntries: $ObjectMetadata.Link<LedgerEntry, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'verdictId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BreathingScore'
+       */
+      breathingScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +209,18 @@ export interface JudgeVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EvaluatedAt'
+       */
+      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -185,33 +233,21 @@ export interface JudgeVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JudgedAt'
+       *   display name: 'IsFinal'
        */
-      judgedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'OntologyVerificationState'
        */
-      lineId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NaturalnessScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      naturalnessScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Passed'
-       */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PersonaFidelityScore'
-       */
-      personaFidelityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,13 +263,19 @@ export interface JudgeVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerdictId'
+       *   display name: 'VerdictDecision'
        */
-      verdictId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verdictDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerdictScore'
+       */
+      verdictScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.JudgeVerdict';
     status: 'ACTIVE';
-    titleProperty: 'verdictId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +285,7 @@ export const JudgeVerdict = {
   type: 'object',
   apiName: 'JudgeVerdict',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'verdictId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.JudgeVerdict',

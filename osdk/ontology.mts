@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-voice under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,94 +128,24 @@ export const objKoePersona = defineObject({
   apiName: "KoePersona",
   displayName: "Koe Persona",
   pluralDisplayName: "Koe Personas",
-  description: "The voice-actor persona definition (コエ) loaded from resources/persona.edn, governing tone, breathing cadence, and delivery style.",
-  primaryKeyPropertyApiName: "personaId",
-  titlePropertyApiName: "personaId",
+  description: "Registered voice persona profile for the Koe narrator actor, defining breathing cadence and delivery style constraints.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    personaId: str(),
+    entityId: str(),
     personaName: str(),
     breathingCadence: dbl(),
-    rodYomiAvoidance: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objVoiceLine = defineObject({
-  apiName: "VoiceLine",
-  displayName: "Voice Line",
-  pluralDisplayName: "Voice Lines",
-  description: "A single generated TTS voice-line artifact produced by the murakumo fleet for a given script segment.",
-  primaryKeyPropertyApiName: "lineId",
-  titlePropertyApiName: "lineId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    lineId: str(),
-    scriptText: str(),
-    audioUri: str(),
-    durationSeconds: dbl(),
-    generationJobId: str(),
-    generatedAt: ts(),
-    personaId: str(),
-    jobId: str(),
-    entryId: str(),
-    publishedId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objJudgeVerdict = defineObject({
-  apiName: "JudgeVerdict",
-  displayName: "Judge Verdict",
-  pluralDisplayName: "Judge Verdicts",
-  description: "A scoring verdict from the co-scientist tournament judge, evaluating a voice line against persona fidelity and naturalness criteria.",
-  primaryKeyPropertyApiName: "verdictId",
-  titlePropertyApiName: "verdictId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    verdictId: str(),
-    lineId: str(),
-    naturalnessScore: dbl(),
-    personaFidelityScore: dbl(),
-    passed: bool(),
-    judgedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objLedgerEntry = defineObject({
-  apiName: "LedgerEntry",
-  displayName: "Ledger Entry",
-  pluralDisplayName: "Ledger Entrys",
-  description: "An append-only ledger record capturing a governance event in the voice-actor pipeline.",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entryId: str(),
-    eventType: str(),
-    payloadHash: str(),
-    sealed: bool(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deliveryStyle: str(),
+    isActive: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,20 +155,105 @@ export const objMurakumoJob = defineObject({
   apiName: "MurakumoJob",
   displayName: "Murakumo Generation Job",
   pluralDisplayName: "Murakumo Generation Jobs",
-  description: "An async TTS generation job submitted to the murakumo fleet, tracked through the lease/tick/budget loop.",
-  primaryKeyPropertyApiName: "jobId",
-  titlePropertyApiName: "jobId",
+  description: "Asynchronous TTS generation job submitted to the Murakumo compute backend for voice-line synthesis.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    jobId: str(),
-    status: str(),
-    budgetTokens: int(),
-    retryCount: int(),
+    entityId: str(),
+    jobStatus: str(),
     submittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    completedAt: ts(),
+    retryCount: int(),
+    budgetTokens: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objVoiceLine = defineObject({
+  apiName: "VoiceLine",
+  displayName: "Voice Line",
+  pluralDisplayName: "Voice Lines",
+  description: "A single generated voice-line artifact awaiting judge evaluation before publication.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    lineText: str(),
+    audioUri: str(),
+    durationSeconds: dbl(),
+    isApproved: bool(),
+    generatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objJudgeVerdict = defineObject({
+  apiName: "JudgeVerdict",
+  displayName: "Judge Verdict",
+  pluralDisplayName: "Judge Verdicts",
+  description: "Evaluation verdict produced by the co-scientist tournament judge for a voice-line artifact.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    verdictScore: dbl(),
+    breathingScore: dbl(),
+    verdictDecision: str(),
+    evaluatedAt: ts(),
+    isFinal: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objLedgerEntry = defineObject({
+  apiName: "LedgerEntry",
+  displayName: "Ledger Entry",
+  pluralDisplayName: "Ledger Entrys",
+  description: "Append-only immutable ledger record capturing a governance event in the voice-line pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    eventType: str(),
+    eventPayload: str(),
+    digestHash: str(),
+    recordedAt: ts(),
+    isImmutable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,80 +261,60 @@ export const objMurakumoJob = defineObject({
 
 export const objPublishedVoice = defineObject({
   apiName: "PublishedVoice",
-  displayName: "Published Voice",
-  pluralDisplayName: "Published Voices",
-  description: "A voice-line artifact that has passed governance and been published to the network-isekai asset graph.",
-  primaryKeyPropertyApiName: "publishedId",
-  titlePropertyApiName: "publishedId",
+  displayName: "Published Voice Artifact",
+  pluralDisplayName: "Published Voice Artifacts",
+  description: "A voice-line artifact that has passed all governance gates and is available for downstream consumption.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    publishedId: str(),
-    lineId: str(),
-    assetGraphUri: str(),
+    entityId: str(),
+    publicationUri: str(),
     publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publicationVersion: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPersonaGovernsVoiceLine = defineLink({
-  apiName: "personaGovernsVoiceLine",
+export const linkPersonaAssignedToJob = defineLink({
+  apiName: "personaAssignedToJob",
   one: {
     object: objKoePersona,
     metadata: {
-      apiName: "voiceLines",
-      displayName: "voiceLines",
-      pluralDisplayName: "voiceLines",
+      apiName: "assignedJobs",
+      displayName: "assignedJobs",
+      pluralDisplayName: "assignedJobs",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objVoiceLine,
+    object: objMurakumoJob,
     metadata: {
-      apiName: "governingPersona",
-      displayName: "governingPersona",
-      pluralDisplayName: "governingPersona",
+      apiName: "assignedPersona",
+      displayName: "assignedPersona",
+      pluralDisplayName: "assignedPersona",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "personaId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkVoiceLineJudgedBy = defineLink({
-  apiName: "voiceLineJudgedBy",
-  one: {
-    object: objVoiceLine,
-    metadata: {
-      apiName: "judgeVerdicts",
-      displayName: "judgeVerdicts",
-      pluralDisplayName: "judgeVerdicts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objJudgeVerdict,
-    metadata: {
-      apiName: "judgedVoiceLine",
-      displayName: "judgedVoiceLine",
-      pluralDisplayName: "judgedVoiceLine",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "lineId",
-});
-
-export const linkMurakumoJobProduces = defineLink({
-  apiName: "murakumoJobProduces",
+export const linkJobProducedVoiceLine = defineLink({
+  apiName: "jobProducedVoiceLine",
   one: {
     object: objMurakumoJob,
     metadata: {
-      apiName: "producedVoiceLines",
-      displayName: "producedVoiceLines",
-      pluralDisplayName: "producedVoiceLines",
+      apiName: "producedLines",
+      displayName: "producedLines",
+      pluralDisplayName: "producedLines",
       visibility: "NORMAL",
     },
   },
@@ -288,66 +327,135 @@ export const linkMurakumoJobProduces = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkLedgerRecordsEvent = defineLink({
-  apiName: "ledgerRecordsEvent",
+export const linkVoiceLineEvaluatedByVerdict = defineLink({
+  apiName: "voiceLineEvaluatedByVerdict",
   one: {
+    object: objVoiceLine,
+    metadata: {
+      apiName: "evaluationVerdicts",
+      displayName: "evaluationVerdicts",
+      pluralDisplayName: "evaluationVerdicts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJudgeVerdict,
+    metadata: {
+      apiName: "evaluatedLine",
+      displayName: "evaluatedLine",
+      pluralDisplayName: "evaluatedLine",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkVerdictRecordedInLedger = defineLink({
+  apiName: "verdictRecordedInLedger",
+  one: {
+    object: objJudgeVerdict,
+    metadata: {
+      apiName: "ledgerEntries",
+      displayName: "ledgerEntries",
+      pluralDisplayName: "ledgerEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objLedgerEntry,
     metadata: {
-      apiName: "recordedVoiceLines",
-      displayName: "recordedVoiceLines",
-      pluralDisplayName: "recordedVoiceLines",
+      apiName: "recordedVerdict",
+      displayName: "recordedVerdict",
+      pluralDisplayName: "recordedVerdict",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objVoiceLine,
-    metadata: {
-      apiName: "sourceEvent",
-      displayName: "sourceEvent",
-      pluralDisplayName: "sourceEvent",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entryId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkPublishedVoiceDerivesFrom = defineLink({
-  apiName: "publishedVoiceDerivesFrom",
+export const linkVoiceLinePublishedAsArtifact = defineLink({
+  apiName: "voiceLinePublishedAsArtifact",
   one: {
-    object: objPublishedVoice,
+    object: objVoiceLine,
     metadata: {
-      apiName: "sourceVoiceLines",
-      displayName: "sourceVoiceLines",
-      pluralDisplayName: "sourceVoiceLines",
+      apiName: "publishedArtifacts",
+      displayName: "publishedArtifacts",
+      pluralDisplayName: "publishedArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objVoiceLine,
+    object: objPublishedVoice,
     metadata: {
-      apiName: "publishedArtifact",
-      displayName: "publishedArtifact",
-      pluralDisplayName: "publishedArtifact",
+      apiName: "sourceVoiceLine",
+      displayName: "sourceVoiceLine",
+      pluralDisplayName: "sourceVoiceLine",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "publishedId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "koeVoiceLineOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "koeVoiceLineOntologyGovernedRecords",
+      displayName: "koeVoiceLineOntologyGovernedRecords",
+      pluralDisplayName: "koeVoiceLineOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKoePersona,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "koeVoiceLineOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "koeVoiceLineOntologyDomainItems",
+      displayName: "koeVoiceLineOntologyDomainItems",
+      pluralDisplayName: "koeVoiceLineOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKoePersona,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterKoePersona = defineCreateObjectAction({
   objectType: objKoePersona,
   apiName: "register-koe-persona",
   displayName: "Register Koe Persona",
-  description: "Registers or updates a Koe persona definition from resources/persona.edn, enforcing breathing-cadence and rod-yomi-avoidance constraints.",
+  description: "Registers a new voice persona profile with breathing cadence and delivery style constraints for use in the generation loop.",
   status: "active",
   parameterConfiguration: {
-    personaId: reqStr(),
+    entityId: reqStr(),
     personaName: reqStr(),
     breathingCadence: reqDbl(),
-    rodYomiAvoidance: reqBool(),
+    deliveryStyle: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -360,13 +468,13 @@ export const actionSubmitMurakumoJob = defineCreateObjectAction({
   objectType: objMurakumoJob,
   apiName: "submit-murakumo-job",
   displayName: "Submit Murakumo Job",
-  description: "Submits an async TTS generation job to the murakumo fleet with token budget and retry policy, tracked via the durable outer loop.",
+  description: "Submits an asynchronous TTS generation job to the Murakumo compute backend with token budget and persona binding.",
   status: "active",
   parameterConfiguration: {
-    jobId: reqStr(),
-    status: reqStr(),
-    budgetTokens: reqInt(),
-    retryCount: reqInt(),
+    entityId: reqStr(),
+    jobStatus: reqStr(),
+    submittedAt: reqTs(),
+    completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -379,13 +487,13 @@ export const actionJudgeVoiceLine = defineCreateObjectAction({
   objectType: objJudgeVerdict,
   apiName: "judge-voice-line",
   displayName: "Judge Voice Line",
-  description: "Runs the co-scientist tournament judge against a generated voice line, scoring naturalness and persona fidelity.",
+  description: "Issues a judge verdict for a voice-line artifact through the co-scientist tournament evaluation process.",
   status: "active",
   parameterConfiguration: {
-    verdictId: reqStr(),
-    lineId: reqStr(),
-    naturalnessScore: reqDbl(),
-    personaFidelityScore: reqDbl(),
+    entityId: reqStr(),
+    verdictScore: reqDbl(),
+    breathingScore: reqDbl(),
+    verdictDecision: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,13 +506,13 @@ export const actionAppendLedgerEntry = defineCreateObjectAction({
   objectType: objLedgerEntry,
   apiName: "append-ledger-entry",
   displayName: "Append Ledger Entry",
-  description: "Appends a sealed, hash-verified governance event to the append-only ledger for auditability.",
+  description: "Appends an immutable governance event to the append-only ledger with SHA-256 chain digest binding.",
   status: "active",
   parameterConfiguration: {
-    entryId: reqStr(),
+    entityId: reqStr(),
     eventType: reqStr(),
-    payloadHash: reqStr(),
-    sealed: reqBool(),
+    eventPayload: reqStr(),
+    digestHash: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +525,13 @@ export const actionPublishVoiceArtifact = defineCreateObjectAction({
   objectType: objPublishedVoice,
   apiName: "publish-voice-artifact",
   displayName: "Publish Voice Artifact",
-  description: "Publishes a governance-approved voice line to the network-isekai asset graph as a sibling actor artifact.",
+  description: "Promotes a judged voice-line artifact to published status with egress posture and validation digest binding.",
   status: "active",
   parameterConfiguration: {
-    publishedId: reqStr(),
-    lineId: reqStr(),
-    assetGraphUri: reqStr(),
+    entityId: reqStr(),
+    publicationUri: reqStr(),
     publishedAt: reqTs(),
+    publicationVersion: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
