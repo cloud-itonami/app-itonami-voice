@@ -1,10 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KoePersona } from './KoePersona.js';
-import type { JudgeVerdict } from './JudgeVerdict.js';
 import type { MurakumoJob } from './MurakumoJob.js';
-import type { LedgerEntry } from './LedgerEntry.js';
+import type { JudgeVerdict } from './JudgeVerdict.js';
 import type { PublishedVoice } from './PublishedVoice.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -22,28 +20,25 @@ import type {
 export namespace VoiceLine {
   export type PropertyKeys =
     | 'audioUri'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationSeconds'
     | 'egressPermitted'
-    | 'entryId'
+    | 'entityId'
     | 'executionMode'
     | 'generatedAt'
-    | 'generationJobId'
     | 'governanceStatus'
-    | 'jobId'
-    | 'lineId'
-    | 'personaId'
-    | 'publishedId'
-    | 'scriptText'
+    | 'isApproved'
+    | 'lineText'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPersona: $SingleLinkAccessor<KoePersona>;
-    readonly judgeVerdicts: JudgeVerdict.ObjectSet;
+    readonly evaluationVerdicts: JudgeVerdict.ObjectSet;
     readonly producingJob: $SingleLinkAccessor<MurakumoJob>;
-    readonly publishedArtifact: $SingleLinkAccessor<PublishedVoice>;
-    readonly sourceEvent: $SingleLinkAccessor<LedgerEntry>;
+    readonly publishedArtifacts: PublishedVoice.ObjectSet;
   }
 
   export interface Props {
@@ -53,6 +48,12 @@ export namespace VoiceLine {
      *   display name: 'AudioUri'
      */
     readonly audioUri: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +75,9 @@ export namespace VoiceLine {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EntityId'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -92,45 +93,33 @@ export namespace VoiceLine {
     /**
      *   property status: active
      *
-     *   display name: 'GenerationJobId'
-     */
-    readonly generationJobId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'IsApproved'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'LineText'
      */
-    readonly lineId: $PropType['string'];
+    readonly lineText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PersonaId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly personaId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publishedId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScriptText'
-     */
-    readonly scriptText: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -164,16 +153,16 @@ export interface VoiceLine extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VoiceLine';
-  primaryKeyApiName: 'lineId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VoiceLine.ObjectSet;
     props: VoiceLine.Props;
     linksType: VoiceLine.Links;
     strictProps: VoiceLine.StrictProps;
-    requiredProps: 'lineId';
+    requiredProps: 'entityId';
     apiName: 'VoiceLine';
-    description: 'A single generated TTS voice-line artifact produced by the murakumo fleet for a given script segment.';
+    description: 'A single generated voice-line artifact awaiting judge evaluation before publication.';
     displayName: 'Voice Line';
     icon: {
       type: 'blueprint';
@@ -182,20 +171,18 @@ export interface VoiceLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPersona: $ObjectMetadata.Link<KoePersona, false>;
-      judgeVerdicts: $ObjectMetadata.Link<JudgeVerdict, true>;
+      evaluationVerdicts: $ObjectMetadata.Link<JudgeVerdict, true>;
       producingJob: $ObjectMetadata.Link<MurakumoJob, false>;
-      publishedArtifact: $ObjectMetadata.Link<PublishedVoice, false>;
-      sourceEvent: $ObjectMetadata.Link<LedgerEntry, false>;
+      publishedArtifacts: $ObjectMetadata.Link<PublishedVoice, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lineId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -204,6 +191,12 @@ export interface VoiceLine extends $ObjectTypeDefinition {
        *   display name: 'AudioUri'
        */
       audioUri: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +218,9 @@ export interface VoiceLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EntityId'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,45 +236,33 @@ export interface VoiceLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenerationJobId'
-       */
-      generationJobId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'IsApproved'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'LineText'
        */
-      lineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      lineText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PersonaId'
+       *   display name: 'OntologyVerificationState'
        */
-      personaId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedId'
+       *   display name: 'RepositoryAnchorId'
        */
-      publishedId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScriptText'
-       */
-      scriptText: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -297,7 +278,7 @@ export interface VoiceLine extends $ObjectTypeDefinition {
     };
     rid: 'ri.VoiceLine';
     status: 'ACTIVE';
-    titleProperty: 'lineId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -307,7 +288,7 @@ export const VoiceLine = {
   type: 'object',
   apiName: 'VoiceLine',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lineId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VoiceLine',

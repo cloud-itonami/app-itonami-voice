@@ -2,7 +2,7 @@
   "actionTypes": {
     "append-ledger-entry": {
       "apiName": "append-ledger-entry",
-      "description": "Appends a sealed, hash-verified governance event to the append-only ledger for auditability.",
+      "description": "Appends an immutable governance event to the append-only ledger with SHA-256 chain digest binding.",
       "displayName": "Append Ledger Entry",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "digestHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DigestHash",
           "required": true,
           "typeClasses": []
         },
@@ -29,12 +47,21 @@
           "required": true,
           "typeClasses": []
         },
-        "entryId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventPayload": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventPayload",
           "required": true,
           "typeClasses": []
         },
@@ -109,13 +136,22 @@
             }
           }
         },
-        "payloadHash": {
+        "isImmutable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsImmutable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PayloadHash",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "recordedAt": {
@@ -127,13 +163,13 @@
           "required": false,
           "typeClasses": []
         },
-        "sealed": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Sealed",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "judge-voice-line": {
       "apiName": "judge-voice-line",
-      "description": "Runs the co-scientist tournament judge against a generated voice line, scoring naturalness and persona fidelity.",
+      "description": "Issues a judge verdict for a voice-line artifact through the co-scientist tournament evaluation process.",
       "displayName": "Judge Voice Line",
       "operations": [
         {
@@ -169,6 +205,24 @@
         }
       ],
       "parameters": {
+        "breathingScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BreathingScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -185,6 +239,24 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -249,49 +321,31 @@
             }
           }
         },
-        "judgedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "JudgedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "lineId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LineId",
-          "required": true,
-          "typeClasses": []
-        },
-        "naturalnessScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "NaturalnessScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "passed": {
+        "isFinal": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Passed",
+          "displayName": "IsFinal",
           "required": false,
           "typeClasses": []
         },
-        "personaFidelityScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PersonaFidelityScore",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -312,12 +366,21 @@
           "required": true,
           "typeClasses": []
         },
-        "verdictId": {
+        "verdictDecision": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerdictId",
+          "displayName": "VerdictDecision",
+          "required": true,
+          "typeClasses": []
+        },
+        "verdictScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "VerdictScore",
           "required": true,
           "typeClasses": []
         }
@@ -327,7 +390,7 @@
     },
     "publish-voice-artifact": {
       "apiName": "publish-voice-artifact",
-      "description": "Publishes a governance-approved voice line to the network-isekai asset graph as a sibling actor artifact.",
+      "description": "Promotes a judged voice-line artifact to published status with egress posture and validation digest binding.",
       "displayName": "Publish Voice Artifact",
       "operations": [
         {
@@ -336,13 +399,13 @@
         }
       ],
       "parameters": {
-        "assetGraphUri": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetGraphUri",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -360,6 +423,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -425,12 +497,30 @@
             }
           }
         },
-        "lineId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LineId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationVersion": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PublicationVersion",
           "required": true,
           "typeClasses": []
         },
@@ -443,13 +533,13 @@
           "required": true,
           "typeClasses": []
         },
-        "publishedId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublishedId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +566,7 @@
     },
     "register-koe-persona": {
       "apiName": "register-koe-persona",
-      "description": "Registers or updates a Koe persona definition from resources/persona.edn, enforcing breathing-cadence and rod-yomi-avoidance constraints.",
+      "description": "Registers a new voice persona profile with breathing cadence and delivery style constraints for use in the generation loop.",
       "displayName": "Register Koe Persona",
       "operations": [
         {
@@ -494,6 +584,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -503,12 +602,30 @@
           "required": true,
           "typeClasses": []
         },
+        "deliveryStyle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeliveryStyle",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -574,13 +691,22 @@
             }
           }
         },
-        "personaId": {
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PersonaId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "personaName": {
@@ -592,13 +718,22 @@
           "required": true,
           "typeClasses": []
         },
-        "rodYomiAvoidance": {
+        "registeredAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "RodYomiAvoidance",
-          "required": true,
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -625,7 +760,7 @@
     },
     "submit-murakumo-job": {
       "apiName": "submit-murakumo-job",
-      "description": "Submits an async TTS generation job to the murakumo fleet with token budget and retry policy, tracked via the durable outer loop.",
+      "description": "Submits an asynchronous TTS generation job to the Murakumo compute backend with token budget and persona binding.",
       "displayName": "Submit Murakumo Job",
       "operations": [
         {
@@ -640,6 +775,24 @@
           },
           "description": "",
           "displayName": "BudgetTokens",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
           "required": true,
           "typeClasses": []
         },
@@ -658,6 +811,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -723,13 +885,31 @@
             }
           }
         },
-        "jobId": {
+        "jobStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "JobStatus",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "retryCount": {
@@ -738,16 +918,7 @@
           },
           "description": "",
           "displayName": "RetryCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "submittedAt": {
@@ -756,7 +927,7 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -784,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-voice under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "JudgeVerdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -903,12 +1066,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "judgedVoiceLine",
+          "apiName": "evaluatedLine",
           "cardinality": "ONE",
-          "displayName": "judgedVoiceLine",
-          "foreignKeyPropertyApiName": "lineId",
-          "linkTypeRid": "ri.VoiceLine.voice-line-judged-by.JudgeVerdict",
+          "displayName": "evaluatedLine",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VoiceLine.voice-line-evaluated-by-verdict.JudgeVerdict",
           "objectTypeApiName": "VoiceLine",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ledgerEntries",
+          "cardinality": "MANY",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.JudgeVerdict.verdict-recorded-in-ledger.LedgerEntry",
+          "objectTypeApiName": "LedgerEntry",
           "status": "ACTIVE"
         }
       ],
@@ -916,7 +1087,7 @@
         "aliases": [],
         "apiName": "JudgeVerdict",
         "datasources": [],
-        "description": "A scoring verdict from the co-scientist tournament judge, evaluating a voice line against persona fidelity and naturalness criteria.",
+        "description": "Evaluation verdict produced by the co-scientist tournament judge for a voice-line artifact.",
         "displayName": "Judge Verdict",
         "icon": {
           "color": "#2D72D2",
@@ -924,8 +1095,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "verdictId",
+        "primaryKey": "entityId",
         "properties": {
+          "breathingScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BreathingScore",
+            "rid": "ri.JudgeVerdict.breathingScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JudgeVerdict.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -944,6 +1139,30 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.JudgeVerdict.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.JudgeVerdict.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EvaluatedAt",
+            "rid": "ri.JudgeVerdict.evaluatedAt",
             "status": {
               "type": "active"
             },
@@ -974,60 +1193,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "judgedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "JudgedAt",
-            "rid": "ri.JudgeVerdict.judgedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lineId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LineId",
-            "rid": "ri.JudgeVerdict.lineId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "naturalnessScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "NaturalnessScore",
-            "rid": "ri.JudgeVerdict.naturalnessScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "passed": {
+          "isFinal": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Passed",
-            "rid": "ri.JudgeVerdict.passed",
+            "displayName": "IsFinal",
+            "rid": "ri.JudgeVerdict.isFinal",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "personaFidelityScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PersonaFidelityScore",
-            "rid": "ri.JudgeVerdict.personaFidelityScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JudgeVerdict.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JudgeVerdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1058,12 +1253,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verdictId": {
+          "verdictDecision": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerdictId",
-            "rid": "ri.JudgeVerdict.verdictId",
+            "displayName": "VerdictDecision",
+            "rid": "ri.JudgeVerdict.verdictDecision",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verdictScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "VerdictScore",
+            "rid": "ri.JudgeVerdict.verdictScore",
             "status": {
               "type": "active"
             },
@@ -1073,14 +1280,14 @@
         },
         "rid": "ri.JudgeVerdict",
         "status": "ACTIVE",
-        "titleProperty": "verdictId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KoePersona": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1089,11 +1296,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "voiceLines",
+          "apiName": "assignedJobs",
           "cardinality": "MANY",
-          "displayName": "voiceLines",
-          "linkTypeRid": "ri.KoePersona.persona-governs-voice-line.VoiceLine",
-          "objectTypeApiName": "VoiceLine",
+          "displayName": "assignedJobs",
+          "linkTypeRid": "ri.KoePersona.persona-assigned-to-job.MurakumoJob",
+          "objectTypeApiName": "MurakumoJob",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.koe-voice-line-ontology-to-repository-anchor.KoePersona",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.koe-voice-line-ontology-to-canonical-parent.KoePersona",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1101,7 +1326,7 @@
         "aliases": [],
         "apiName": "KoePersona",
         "datasources": [],
-        "description": "The voice-actor persona definition (コエ) loaded from resources/persona.edn, governing tone, breathing cadence, and delivery style.",
+        "description": "Registered voice persona profile for the Koe narrator actor, defining breathing cadence and delivery style constraints.",
         "displayName": "Koe Persona",
         "icon": {
           "color": "#2D72D2",
@@ -1109,7 +1334,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "personaId",
+        "primaryKey": "entityId",
         "properties": {
           "breathingCadence": {
             "dataType": {
@@ -1117,6 +1342,18 @@
             },
             "displayName": "BreathingCadence",
             "rid": "ri.KoePersona.breathingCadence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KoePersona.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1135,12 +1372,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "deliveryStyle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeliveryStyle",
+            "rid": "ri.KoePersona.deliveryStyle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KoePersona.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KoePersona.entityId",
             "status": {
               "type": "active"
             },
@@ -1171,12 +1432,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "personaId": {
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.KoePersona.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PersonaId",
-            "rid": "ri.KoePersona.personaId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KoePersona.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1195,12 +1468,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rodYomiAvoidance": {
+          "registeredAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "RodYomiAvoidance",
-            "rid": "ri.KoePersona.rodYomiAvoidance",
+            "displayName": "RegisteredAt",
+            "rid": "ri.KoePersona.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KoePersona.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1234,14 +1519,14 @@
         },
         "rid": "ri.KoePersona",
         "status": "ACTIVE",
-        "titleProperty": "personaId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "LedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1250,11 +1535,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "recordedVoiceLines",
-          "cardinality": "MANY",
-          "displayName": "recordedVoiceLines",
-          "linkTypeRid": "ri.LedgerEntry.ledger-records-event.VoiceLine",
-          "objectTypeApiName": "VoiceLine",
+          "apiName": "recordedVerdict",
+          "cardinality": "ONE",
+          "displayName": "recordedVerdict",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.JudgeVerdict.verdict-recorded-in-ledger.LedgerEntry",
+          "objectTypeApiName": "JudgeVerdict",
           "status": "ACTIVE"
         }
       ],
@@ -1262,7 +1548,7 @@
         "aliases": [],
         "apiName": "LedgerEntry",
         "datasources": [],
-        "description": "An append-only ledger record capturing a governance event in the voice-actor pipeline.",
+        "description": "Append-only immutable ledger record capturing a governance event in the voice-line pipeline.",
         "displayName": "Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1270,14 +1556,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LedgerEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.LedgerEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "digestHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DigestHash",
+            "rid": "ri.LedgerEntry.digestHash",
             "status": {
               "type": "active"
             },
@@ -1296,12 +1606,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryId",
-            "rid": "ri.LedgerEntry.entryId",
+            "displayName": "EntityId",
+            "rid": "ri.LedgerEntry.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventPayload": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventPayload",
+            "rid": "ri.LedgerEntry.eventPayload",
             "status": {
               "type": "active"
             },
@@ -1344,12 +1666,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "isImmutable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsImmutable",
+            "rid": "ri.LedgerEntry.isImmutable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.LedgerEntry.payloadHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LedgerEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1368,12 +1702,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sealed": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Sealed",
-            "rid": "ri.LedgerEntry.sealed",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1407,14 +1741,14 @@
         },
         "rid": "ri.LedgerEntry",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MurakumoJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1423,10 +1757,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedVoiceLines",
+          "apiName": "assignedPersona",
+          "cardinality": "ONE",
+          "displayName": "assignedPersona",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KoePersona.persona-assigned-to-job.MurakumoJob",
+          "objectTypeApiName": "KoePersona",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "producedLines",
           "cardinality": "MANY",
-          "displayName": "producedVoiceLines",
-          "linkTypeRid": "ri.MurakumoJob.murakumo-job-produces.VoiceLine",
+          "displayName": "producedLines",
+          "linkTypeRid": "ri.MurakumoJob.job-produced-voice-line.VoiceLine",
           "objectTypeApiName": "VoiceLine",
           "status": "ACTIVE"
         }
@@ -1435,7 +1778,7 @@
         "aliases": [],
         "apiName": "MurakumoJob",
         "datasources": [],
-        "description": "An async TTS generation job submitted to the murakumo fleet, tracked through the lease/tick/budget loop.",
+        "description": "Asynchronous TTS generation job submitted to the Murakumo compute backend for voice-line synthesis.",
         "displayName": "Murakumo Generation Job",
         "icon": {
           "color": "#2D72D2",
@@ -1443,7 +1786,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "jobId",
+        "primaryKey": "entityId",
         "properties": {
           "budgetTokens": {
             "dataType": {
@@ -1451,6 +1794,30 @@
             },
             "displayName": "BudgetTokens",
             "rid": "ri.MurakumoJob.budgetTokens",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.MurakumoJob.completedAt",
             "status": {
               "type": "active"
             },
@@ -1481,6 +1848,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MurakumoJob.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1505,12 +1884,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "jobStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.MurakumoJob.jobId",
+            "displayName": "JobStatus",
+            "rid": "ri.MurakumoJob.jobStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoJob.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1523,18 +1926,6 @@
             },
             "displayName": "RetryCount",
             "rid": "ri.MurakumoJob.retryCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.MurakumoJob.status",
             "status": {
               "type": "active"
             },
@@ -1580,14 +1971,14 @@
         },
         "rid": "ri.MurakumoJob",
         "status": "ACTIVE",
-        "titleProperty": "jobId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PublishedVoice": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1596,10 +1987,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceVoiceLines",
-          "cardinality": "MANY",
-          "displayName": "sourceVoiceLines",
-          "linkTypeRid": "ri.PublishedVoice.published-voice-derives-from.VoiceLine",
+          "apiName": "sourceVoiceLine",
+          "cardinality": "ONE",
+          "displayName": "sourceVoiceLine",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VoiceLine.voice-line-published-as-artifact.PublishedVoice",
           "objectTypeApiName": "VoiceLine",
           "status": "ACTIVE"
         }
@@ -1608,22 +2000,22 @@
         "aliases": [],
         "apiName": "PublishedVoice",
         "datasources": [],
-        "description": "A voice-line artifact that has passed governance and been published to the network-isekai asset graph.",
-        "displayName": "Published Voice",
+        "description": "A voice-line artifact that has passed all governance gates and is available for downstream consumption.",
+        "displayName": "Published Voice Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "publishedId",
+        "primaryKey": "entityId",
         "properties": {
-          "assetGraphUri": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetGraphUri",
-            "rid": "ri.PublishedVoice.assetGraphUri",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublishedVoice.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1654,6 +2046,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PublishedVoice.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1678,12 +2082,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lineId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LineId",
-            "rid": "ri.PublishedVoice.lineId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublishedVoice.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationUri",
+            "rid": "ri.PublishedVoice.publicationUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PublicationVersion",
+            "rid": "ri.PublishedVoice.publicationVersion",
             "status": {
               "type": "active"
             },
@@ -1702,12 +2130,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublishedId",
-            "rid": "ri.PublishedVoice.publishedId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublishedVoice.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1741,14 +2169,14 @@
         },
         "rid": "ri.PublishedVoice",
         "status": "ACTIVE",
-        "titleProperty": "publishedId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "VoiceLine": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1757,46 +2185,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "governingPersona",
-          "cardinality": "ONE",
-          "displayName": "governingPersona",
-          "foreignKeyPropertyApiName": "personaId",
-          "linkTypeRid": "ri.KoePersona.persona-governs-voice-line.VoiceLine",
-          "objectTypeApiName": "KoePersona",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "judgeVerdicts",
-          "cardinality": "MANY",
-          "displayName": "judgeVerdicts",
-          "linkTypeRid": "ri.VoiceLine.voice-line-judged-by.JudgeVerdict",
-          "objectTypeApiName": "JudgeVerdict",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "producingJob",
           "cardinality": "ONE",
           "displayName": "producingJob",
-          "foreignKeyPropertyApiName": "jobId",
-          "linkTypeRid": "ri.MurakumoJob.murakumo-job-produces.VoiceLine",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MurakumoJob.job-produced-voice-line.VoiceLine",
           "objectTypeApiName": "MurakumoJob",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceEvent",
-          "cardinality": "ONE",
-          "displayName": "sourceEvent",
-          "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.LedgerEntry.ledger-records-event.VoiceLine",
-          "objectTypeApiName": "LedgerEntry",
+          "apiName": "evaluationVerdicts",
+          "cardinality": "MANY",
+          "displayName": "evaluationVerdicts",
+          "linkTypeRid": "ri.VoiceLine.voice-line-evaluated-by-verdict.JudgeVerdict",
+          "objectTypeApiName": "JudgeVerdict",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publishedArtifact",
-          "cardinality": "ONE",
-          "displayName": "publishedArtifact",
-          "foreignKeyPropertyApiName": "publishedId",
-          "linkTypeRid": "ri.PublishedVoice.published-voice-derives-from.VoiceLine",
+          "apiName": "publishedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "publishedArtifacts",
+          "linkTypeRid": "ri.VoiceLine.voice-line-published-as-artifact.PublishedVoice",
           "objectTypeApiName": "PublishedVoice",
           "status": "ACTIVE"
         }
@@ -1805,7 +2214,7 @@
         "aliases": [],
         "apiName": "VoiceLine",
         "datasources": [],
-        "description": "A single generated TTS voice-line artifact produced by the murakumo fleet for a given script segment.",
+        "description": "A single generated voice-line artifact awaiting judge evaluation before publication.",
         "displayName": "Voice Line",
         "icon": {
           "color": "#2D72D2",
@@ -1813,7 +2222,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "lineId",
+        "primaryKey": "entityId",
         "properties": {
           "audioUri": {
             "dataType": {
@@ -1821,6 +2230,18 @@
             },
             "displayName": "AudioUri",
             "rid": "ri.VoiceLine.audioUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VoiceLine.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1863,12 +2284,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryId",
-            "rid": "ri.VoiceLine.entryId",
+            "displayName": "EntityId",
+            "rid": "ri.VoiceLine.entityId",
             "status": {
               "type": "active"
             },
@@ -1899,18 +2320,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generationJobId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GenerationJobId",
-            "rid": "ri.VoiceLine.generationJobId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1923,60 +2332,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "isApproved": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "JobId",
-            "rid": "ri.VoiceLine.jobId",
+            "displayName": "IsApproved",
+            "rid": "ri.VoiceLine.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lineId": {
+          "lineText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LineId",
-            "rid": "ri.VoiceLine.lineId",
+            "displayName": "LineText",
+            "rid": "ri.VoiceLine.lineText",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "personaId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PersonaId",
-            "rid": "ri.VoiceLine.personaId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VoiceLine.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublishedId",
-            "rid": "ri.VoiceLine.publishedId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scriptText": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ScriptText",
-            "rid": "ri.VoiceLine.scriptText",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VoiceLine.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2010,57 +2407,179 @@
         },
         "rid": "ri.VoiceLine",
         "status": "ACTIVE",
-        "titleProperty": "lineId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "koeVoiceLineOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "koeVoiceLineOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.koe-voice-line-ontology-to-repository-anchor.KoePersona",
+          "objectTypeApiName": "KoePersona",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "koeVoiceLineOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "koeVoiceLineOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.koe-voice-line-ontology-to-canonical-parent.KoePersona",
+          "objectTypeApiName": "KoePersona",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiVoice",
-    "description": "Ontology for the gftd-voice-actor pipeline: persona-driven TTS voice-line generation via sealed intelligence, co-scientist tournament judging, and append-only ledger governance.",
-    "displayName": "Koe Voice-Line Generation Ontology",
+    "description": "Governed ontology for the gftd-voice-actor TTS voice-line generation loop, covering persona registration, Murakumo job lifecycle, judge verdicts, ledger entries, and published voice artifacts.",
+    "displayName": "Koe Voice Line Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-voice-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

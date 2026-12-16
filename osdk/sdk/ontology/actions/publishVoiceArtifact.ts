@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishVoiceArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assetGraphUri: {
-      displayName: 'AssetGraphUri';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,6 +29,12 @@ export namespace publishVoiceArtifact {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,11 +47,23 @@ export namespace publishVoiceArtifact {
       nullable: false;
       type: 'string';
     };
-    lineId: {
-      displayName: 'LineId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationUri: {
+      displayName: 'PublicationUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    publicationVersion: {
+      displayName: 'PublicationVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     publishedAt: {
       displayName: 'PublishedAt';
@@ -53,10 +71,10 @@ export namespace publishVoiceArtifact {
       nullable: false;
       type: 'timestamp';
     };
-    publishedId: {
-      displayName: 'PublishedId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -74,24 +92,30 @@ export namespace publishVoiceArtifact {
   };
 
   /**
-   * Publishes a governance-approved voice line to the network-isekai asset graph as a sibling actor artifact.
+   * Promotes a judged voice-line artifact to published status with egress posture and validation digest binding.
    */
   export interface Params {
-    readonly assetGraphUri: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lineId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicationUri: ActionParam.PrimitiveType<'string'>;
+
+    readonly publicationVersion: ActionParam.PrimitiveType<'integer'>;
 
     readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly publishedId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace publishVoiceArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a governance-approved voice line to the network-isekai asset graph as a sibling actor artifact.
+     * Promotes a judged voice-line artifact to published status with egress posture and validation digest binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishVoiceArtifact.Params,
@@ -116,27 +140,30 @@ export namespace publishVoiceArtifact {
 }
 
 /**
- * Publishes a governance-approved voice line to the network-isekai asset graph as a sibling actor artifact.
+ * Promotes a judged voice-line artifact to published status with egress posture and validation digest binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assetGraphUri
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} lineId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicationUri
+ * @param {ActionParam.PrimitiveType<"integer">} publicationVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"string">} publishedId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishVoiceArtifact extends ActionDefinition<publishVoiceArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishVoiceArtifact';
-    description: 'Publishes a governance-approved voice line to the network-isekai asset graph as a sibling actor artifact.';
+    description: 'Promotes a judged voice-line artifact to published status with egress posture and validation digest binding.';
     displayName: 'Publish Voice Artifact';
     modifiedEntities: {
       PublishedVoice: {

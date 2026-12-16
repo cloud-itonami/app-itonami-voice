@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VoiceLine } from './VoiceLine.js';
+import type { MurakumoJob } from './MurakumoJob.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,18 +20,25 @@ import type {
 export namespace KoePersona {
   export type PropertyKeys =
     | 'breathingCadence'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deliveryStyle'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'personaId'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'personaName'
-    | 'rodYomiAvoidance'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly voiceLines: VoiceLine.ObjectSet;
+    readonly assignedJobs: MurakumoJob.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -42,15 +51,33 @@ export namespace KoePersona {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'DeliveryStyle'
+     */
+    readonly deliveryStyle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -66,9 +93,15 @@ export namespace KoePersona {
     /**
      *   property status: active
      *
-     *   display name: 'PersonaId'
+     *   display name: 'IsActive'
      */
-    readonly personaId: $PropType['string'];
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +111,15 @@ export namespace KoePersona {
     /**
      *   property status: active
      *
-     *   display name: 'RodYomiAvoidance'
+     *   display name: 'RegisteredAt'
      */
-    readonly rodYomiAvoidance: $PropType['boolean'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +153,16 @@ export interface KoePersona extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KoePersona';
-  primaryKeyApiName: 'personaId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KoePersona.ObjectSet;
     props: KoePersona.Props;
     linksType: KoePersona.Links;
     strictProps: KoePersona.StrictProps;
-    requiredProps: 'personaId';
+    requiredProps: 'entityId';
     apiName: 'KoePersona';
-    description: 'The voice-actor persona definition (コエ) loaded from resources/persona.edn, governing tone, breathing cadence, and delivery style.';
+    description: 'Registered voice persona profile for the Koe narrator actor, defining breathing cadence and delivery style constraints.';
     displayName: 'Koe Persona';
     icon: {
       type: 'blueprint';
@@ -132,16 +171,18 @@ export interface KoePersona extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      voiceLines: $ObjectMetadata.Link<VoiceLine, true>;
+      assignedJobs: $ObjectMetadata.Link<MurakumoJob, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'personaId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -153,15 +194,33 @@ export interface KoePersona extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'DeliveryStyle'
+       */
+      deliveryStyle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +236,15 @@ export interface KoePersona extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PersonaId'
+       *   display name: 'IsActive'
        */
-      personaId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +254,15 @@ export interface KoePersona extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RodYomiAvoidance'
+       *   display name: 'RegisteredAt'
        */
-      rodYomiAvoidance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +278,7 @@ export interface KoePersona extends $ObjectTypeDefinition {
     };
     rid: 'ri.KoePersona';
     status: 'ACTIVE';
-    titleProperty: 'personaId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +288,7 @@ export const KoePersona = {
   type: 'object',
   apiName: 'KoePersona',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'personaId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KoePersona',

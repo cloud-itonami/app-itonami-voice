@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/koe-voice-actor-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/koe-voice-line-ontology-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-voice-v1';
 /**
